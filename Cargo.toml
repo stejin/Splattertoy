@@ -1,0 +1,26 @@
+[package]
+name = "splattertoy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "0.18", features = ["3d", "file_watcher"] }
+bevy_gaussian_splatting = { version = "7.0.1", default-features = false, features = [
+    "io_ply", "io_flexbuffers", "planar", "buffer_storage", "sh3",
+    "query_select",
+    "sort_rayon", "sort_std", "sort_radix", "sort_bitonic",
+    "nightly_generic_alias",
+] }
+rand = "0.9"
+
+# Optimize deps in dev for playable framerates
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
